@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/logo.png" alt="Nudge" width="420"></p>
 
-<p align="center"><b>All your reminders in one place, right on your Mac desktop.</b></p>
+<p align="center"><b>All your reminders and your school timetable in one place, right on your Mac desktop.</b></p>
 
 <p align="center">
   <a href="https://github.com/IvanHlazkov/Nudge/releases/latest"><b>⬇️ Download Nudge for Mac</b></a>
@@ -19,8 +19,13 @@ Nudge is a small glass panel that pops up with ⌥Space. Type a reminder, press 
 - **Notifications** with Mark done and Snooze (10 min, 1 hour or tomorrow) buttons, plus a 9:00 morning summary.
 - **⌥Space** opens and closes Nudge from any app. Click anywhere outside it and it gets out of the way.
 - **Menu bar** shows today's next reminder, right next to the bell.
-- **Timetable mode:** set up your own periods, breaks, lessons, Week A/B or day rotations, and holidays. Nudge reminds you before each lesson (room, teacher and what to bring included) and shows your next lesson in the menu bar.
-- **Custom alert sounds:** Nudge Chime, School Bell and Soft Pop, or pick any sound file of your own.
+- **Timetable mode:** switch between Reminders and Timetable at the top. Set up your own periods, breaks and lunch, school days, Week A/B or day rotations, subjects (with room, teacher and colour) and holidays. Nudge shows what's on now and next, and shows your next lesson in the menu bar bell menu.
+- **Lesson alerts:** a reminder before each lesson (you choose how many minutes) with the room, teacher and what to bring. Optional alerts when a lesson starts, before a break ends, every morning and the evening before.
+- **Mute a subject:** click the bell next to any subject to stop its lesson alerts.
+- **Motivational quotes:** a fresh quote 10 minutes before your first lesson every morning, a "week done" quote after your last lesson on Fridays, and a special one before the holidays. Over 300 quotes, and you can turn each kind off.
+- **Calendar sync:** your lessons (and, if you want, breaks and planned reminders) appear in a "Nudge" calendar in the Calendar app, and on your iPhone if your calendar is in iCloud.
+- **Alert sounds:** the new **Sunrise** sound, plus Nudge Chime, School Bell and Soft Pop, or any sound file of your own. One sound for reminders and one for the timetable.
+- **Alerts arrive on time:** when an alert is due within the hour, Nudge stops your Mac dozing off and turns the screen on when it arrives. (A Mac with its lid closed is fully asleep, so it can't show alerts.)
 - **Tells you about updates** so you never miss a new version.
 - **Opens at login** automatically.
 
@@ -36,6 +41,7 @@ Requires macOS 14 Sonoma or later.
    3. Enter your password and click **Open Anyway** again.
 
    You only need to do this once.
+4. When Nudge asks, allow **Notifications** (for alerts) and **Calendars** (for Calendar sync). If you turn on Apple Reminders sync, it asks for **Reminders** too. You can change these any time in **System Settings › Privacy & Security**.
 
    **Quicker option:** open Terminal, paste this and press Enter, then open Nudge normally:
    ```

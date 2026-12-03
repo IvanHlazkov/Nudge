@@ -24,7 +24,7 @@ body:
     attributes:
       label: Nudge version
       description: Shown at the bottom left of Settings.
-      placeholder: "1.1"
+      placeholder: "2.1"
     validations:
       required: true
   - type: input
