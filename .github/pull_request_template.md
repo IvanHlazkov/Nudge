@@ -6,7 +6,7 @@ Fixes #<!-- issue number -->
 
 ## How did you test it?
 
-<!-- e.g. Built in Xcode 16 on macOS 15 and tried adding, editing and deleting reminders. -->
+<!-- e.g. Built in Xcode 16 on macOS 15, added a timetable and checked the lesson alerts arrive. -->
 
 ## Checklist
 

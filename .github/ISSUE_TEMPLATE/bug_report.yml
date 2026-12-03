@@ -9,6 +9,20 @@ body:
       description: What went wrong, and what did you expect instead?
     validations:
       required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of Nudge?
+      options:
+        - Reminders
+        - Notes
+        - Timetable
+        - Alerts and sounds
+        - Calendar sync
+        - Apple Reminders sync
+        - Something else
+    validations:
+      required: true
   - type: textarea
     id: steps
     attributes:
