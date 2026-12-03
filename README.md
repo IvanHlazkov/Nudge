@@ -19,6 +19,8 @@ Nudge is a small glass panel that pops up with ⌥Space. Type a reminder, press 
 - **Notifications** with Mark done and Snooze (10 min, 1 hour or tomorrow) buttons, plus a 9:00 morning summary.
 - **⌥Space** opens and closes Nudge from any app. Click anywhere outside it and it gets out of the way.
 - **Menu bar** shows today's next reminder, right next to the bell.
+- **Timetable mode:** set up your own periods, breaks, lessons, Week A/B or day rotations, and holidays. Nudge reminds you before each lesson (room, teacher and what to bring included) and shows your next lesson in the menu bar.
+- **Custom alert sounds:** Nudge Chime, School Bell and Soft Pop, or pick any sound file of your own.
 - **Tells you about updates** so you never miss a new version.
 - **Opens at login** automatically.
 

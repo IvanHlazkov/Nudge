@@ -3,6 +3,7 @@ import SwiftUI
 struct MenuBarView: View {
     @EnvironmentObject var store: ReminderStore
     @EnvironmentObject var prefs: Prefs
+    @EnvironmentObject var tt: TimetableStore
     @EnvironmentObject var updates: UpdateChecker
     @State private var text = ""
 
@@ -46,6 +47,12 @@ struct MenuBarView: View {
                 Text("\(leftToday) left today")
                     .font(.system(size: 12))
                     .foregroundStyle(.secondary)
+            }
+
+            if tt.config.enabled {
+                TimelineView(.periodic(from: .now, by: 30)) { context in
+                    lessonRow(now: context.date)
+                }
             }
 
             if entries.isEmpty {
@@ -109,5 +116,47 @@ struct MenuBarView: View {
         .buttonStyle(.borderless)
         .padding(14)
         .frame(width: 310)
+    }
+
+    @ViewBuilder
+    private func lessonRow(now: Date) -> some View {
+        let engine = tt.engine
+        let current = engine.current(at: now).flatMap { $0.isLesson && !$0.isFree ? $0 : nil }
+        if let o = current ?? engine.nextLesson(after: now) {
+            let isNow = current != nil
+            let color = o.colorHex.map(Color.init(hex:)) ?? Color(white: 0.5)
+            Button {
+                UIState.shared.mode = .timetable
+                AppDelegate.shared.showPanel(focus: false)
+            } label: {
+                HStack(spacing: 10) {
+                    RoundedRectangle(cornerRadius: 2).fill(color).frame(width: 4, height: 30)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(isNow
+                             ? "Now · until \(Fmt.time(o.end, use24h: prefs.use24h))"
+                             : "Next lesson · " + Fmt.countdown(to: o.start, from: now, use24h: prefs.use24h))
+                            .font(.system(size: 11, weight: .semibold))
+                            .foregroundStyle(.secondary)
+                        HStack(spacing: 6) {
+                            Text(o.title).font(.system(size: 13, weight: .semibold)).lineLimit(1)
+                            if !o.room.isEmpty {
+                                Text("· \(o.room)").font(.system(size: 12)).foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                    Spacer(minLength: 0)
+                    if !isNow {
+                        Text(Fmt.time(o.start, use24h: prefs.use24h))
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundStyle(Theme.dateText)
+                    }
+                }
+                .padding(8)
+                .background(RoundedRectangle(cornerRadius: 10).fill(color.opacity(0.16)))
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .help("Open timetable")
+        }
     }
 }

@@ -121,3 +121,59 @@ struct QuitButton: View {
         .accessibilityLabel("Quit Nudge")
     }
 }
+
+// MARK: - Settings building blocks (shared with the timetable editor)
+
+struct SettingsCard<Content: View>: View {
+    let title: String
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text(title)
+                .font(.system(size: 14, weight: .bold))
+                .foregroundStyle(.white)
+            content
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.card))
+    }
+}
+
+struct ToggleRow: View {
+    let title: String
+    let subtitle: String?
+    @Binding var isOn: Bool
+
+    var body: some View {
+        HStack(alignment: .center, spacing: 10) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(.system(size: 13, weight: .semibold))
+                if let subtitle {
+                    Text(subtitle).font(.system(size: 12)).foregroundStyle(Theme.secondary)
+                }
+            }
+            Spacer(minLength: 4)
+            Toggle(title, isOn: $isOn)
+                .toggleStyle(.switch)
+                .labelsHidden()
+                .tint(Theme.accent)
+                .controlSize(.small)
+        }
+    }
+}
+
+struct LabeledPicker<P: View>: View {
+    let title: String
+    @ViewBuilder var picker: P
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(title).font(.system(size: 13, weight: .semibold))
+            picker
+                .pickerStyle(.segmented)
+                .labelsHidden()
+        }
+    }
+}

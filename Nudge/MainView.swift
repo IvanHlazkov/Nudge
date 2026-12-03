@@ -5,6 +5,7 @@ struct MainView: View {
     @EnvironmentObject var notes: NoteStore
     @EnvironmentObject var prefs: Prefs
     @EnvironmentObject var ui: UIState
+    @EnvironmentObject var tt: TimetableStore
     @State private var text = ""
 
     private var parsed: ParsedInput {
@@ -14,16 +15,20 @@ struct MainView: View {
     var body: some View {
         VStack(spacing: 14) {
             header
-            quickAdd
-            HStack(spacing: 14) {
-                Group {
-                    if ui.leftTab == .notes {
-                        NotesCard()
-                    } else {
-                        ReminderCard(kind: .general, offset: .constant(0))
+            if ui.mode == .timetable {
+                TimetableView()
+            } else {
+                quickAdd
+                HStack(spacing: 14) {
+                    Group {
+                        if ui.leftTab == .notes {
+                            NotesCard()
+                        } else {
+                            ReminderCard(kind: .general, offset: .constant(0))
+                        }
                     }
+                    ReminderCard(kind: .planned, offset: $ui.plannedOffset)
                 }
-                ReminderCard(kind: .planned, offset: $ui.plannedOffset)
             }
         }
     }
@@ -36,9 +41,14 @@ struct MainView: View {
                 .accessibilityHidden(true)
             Text("Nudge")
                 .font(.system(size: 14, weight: .bold))
-            Text("· All reminders in one place")
-                .font(.system(size: 14, weight: .medium))
-                .foregroundStyle(Theme.secondary)
+            Picker("Mode", selection: $ui.mode) {
+                Text("Reminders").tag(AppMode.reminders)
+                Text("Timetable").tag(AppMode.timetable)
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+            .fixedSize()
+            .padding(.leading, 6)
             Spacer()
             if prefs.sendToReminders {
                 Button {

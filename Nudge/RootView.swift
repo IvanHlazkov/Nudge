@@ -17,7 +17,9 @@ struct RootView: View {
                 .allowsHitTesting(false)
 
             Group {
-                if ui.showSettings {
+                if ui.showTimetableEditor {
+                    TimetableEditorView()
+                } else if ui.showSettings {
                     SettingsView()
                 } else {
                     MainView()

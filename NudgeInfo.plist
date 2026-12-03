@@ -4,6 +4,10 @@
 <dict>
 	<key>LSUIElement</key>
 	<true/>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Nudge adds your timetable lessons (and, if you choose, planned reminders) to a "Nudge" calendar, so they show up in Calendar and on your iPhone. Nudge only changes events in that calendar.</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>Nudge adds your timetable to a "Nudge" calendar.</string>
 	<key>NSRemindersFullAccessUsageDescription</key>
 	<string>Nudge keeps your reminders in sync with one Apple Reminders list, so they show up on your iPhone too. Nudge only reads and changes reminders in the list you pick.</string>
 	<key>NSRemindersUsageDescription</key>

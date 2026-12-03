@@ -63,18 +63,32 @@ enum LeftTab {
     case notes
 }
 
+enum AppMode: String {
+    case reminders
+    case timetable
+}
+
 final class UIState: ObservableObject {
     static let shared = UIState()
     @Published var showSettings = false
+    @Published var showTimetableEditor = false
     @Published var leftTab: LeftTab = .general
     @Published var noteMode = false
     @Published var focusToken = 0
     @Published var plannedOffset = 0
+    @Published var timetableDayOffset = 0
+    /// Remembered between launches so Nudge reopens in the mode you left it.
+    @Published var mode: AppMode = AppMode(rawValue: UserDefaults.standard.string(forKey: "appMode") ?? "") ?? .reminders {
+        didSet { UserDefaults.standard.set(mode.rawValue, forKey: "appMode") }
+    }
 
     func toggleNoteMode() {
         noteMode.toggle()
         leftTab = noteMode ? .notes : .general
         showSettings = false
+        showTimetableEditor = false
+        // Notes live in Reminders mode.
+        if noteMode { mode = .reminders }
         focusToken += 1
     }
 }

@@ -32,6 +32,14 @@ struct SettingsView: View {
                     .font(.system(size: 15, weight: .bold))
                     .foregroundStyle(.white)
                 Spacer()
+                Button {
+                    ui.showTimetableEditor = true
+                } label: {
+                    Label("Timetable", systemImage: "calendar.badge.clock")
+                        .font(.system(size: 13, weight: .semibold))
+                }
+                .buttonStyle(HoverButtonStyle())
+                .help("Periods, breaks, lessons and lesson alerts")
                 QuitButton(showsTitle: true)
             }
 
@@ -76,15 +84,8 @@ struct SettingsView: View {
             ToggleRow(title: "Morning summary",
                       subtitle: "General reminders at 9:00",
                       isOn: $prefs.morningSummary)
-            LabeledPicker(title: "Sound") {
-                Picker("Sound", selection: $prefs.sound) {
-                    Text("Default").tag(AlertSound.standard)
-                    Text("None").tag(AlertSound.silent)
-                }
-            }
-            ToggleRow(title: "Next up in menu bar",
-                      subtitle: "Shows today's next reminder",
-                      isOn: $prefs.showNextInMenuBar)
+            SoundPicker(selection: $prefs.sound)
+            ToggleRow(title: "Next up in menu bar", subtitle: nil, isOn: $prefs.showNextInMenuBar)
         }
     }
 
@@ -229,60 +230,6 @@ struct SettingsView: View {
                 lists = RemindersExporter.shared.lists()
                 RemindersExporter.shared.exportAll()
             }
-        }
-    }
-}
-
-private struct SettingsCard<Content: View>: View {
-    let title: String
-    @ViewBuilder var content: Content
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Text(title)
-                .font(.system(size: 14, weight: .bold))
-                .foregroundStyle(.white)
-            content
-        }
-        .padding(16)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.card))
-    }
-}
-
-private struct ToggleRow: View {
-    let title: String
-    let subtitle: String?
-    @Binding var isOn: Bool
-
-    var body: some View {
-        HStack(alignment: .center, spacing: 10) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.system(size: 13, weight: .semibold))
-                if let subtitle {
-                    Text(subtitle).font(.system(size: 12)).foregroundStyle(Theme.secondary)
-                }
-            }
-            Spacer(minLength: 4)
-            Toggle(title, isOn: $isOn)
-                .toggleStyle(.switch)
-                .labelsHidden()
-                .tint(Theme.accent)
-                .controlSize(.small)
-        }
-    }
-}
-
-private struct LabeledPicker<P: View>: View {
-    let title: String
-    @ViewBuilder var picker: P
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(title).font(.system(size: 13, weight: .semibold))
-            picker
-                .pickerStyle(.segmented)
-                .labelsHidden()
         }
     }
 }

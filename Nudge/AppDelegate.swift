@@ -5,6 +5,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     static private(set) var shared: AppDelegate!
 
     let store = ReminderStore()
+    let timetable = TimetableStore()
     let notes = NoteStore()
     let prefs = Prefs.shared
     private var panel: FloatingPanel!
@@ -25,6 +26,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
         let notifications = NotificationManager.shared
         notifications.store = store
+        notifications.timetable = timetable
         notifications.onOpen = { [weak self] in
             guard let self else { return }
             Task { @MainActor in self.showPanel(focus: false) }
@@ -34,8 +36,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         RemindersExporter.shared.store = store
         RemindersExporter.shared.startWatching()
 
+        AlertScheduler.shared.start()
+        CalendarSync.shared.timetable = timetable
+        CalendarSync.shared.store = store
+
         store.onChange = { [weak self] change in self?.handle(change) }
         prefs.onChange = { [weak self] key in self?.prefChanged(key) }
+        // One-time switch to the new Sunrise sound for reminders and the timetable.
+        if !UserDefaults.standard.bool(forKey: "didSwitchToSunrise") {
+            UserDefaults.standard.set(true, forKey: "didSwitchToSunrise")
+            prefs.sound = .sunrise
+            timetable.config.alerts.sound = .sunrise
+        }
+        timetable.onChange = {
+            NotificationManager.shared.reschedule()
+            CalendarSync.shared.schedule()
+        }
 
         buildPanel()
 
@@ -51,6 +67,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         clickAway?.start()
 
         notifications.reschedule()
+        CalendarSync.shared.schedule()
         startMinuteTimer()
         keyMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
             guard let self, event.window === self.panel else { return event }
@@ -89,6 +106,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             .environmentObject(store)
             .environmentObject(notes)
             .environmentObject(prefs)
+            .environmentObject(timetable)
             .environmentObject(UIState.shared)
         let hosting = NSHostingView(rootView: root)
         hosting.frame = NSRect(x: 0, y: 0, width: RootView.size.width, height: RootView.size.height)
@@ -118,6 +136,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         panel.makeKey()
         if focus {
             UIState.shared.showSettings = false
+            UIState.shared.showTimetableEditor = false
             UIState.shared.noteMode = false
             UIState.shared.focusToken += 1
         }
@@ -134,6 +153,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     func showSettings() {
+        UIState.shared.showTimetableEditor = false
         UIState.shared.showSettings = true
         showPanel(focus: false)
     }
@@ -156,6 +176,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     private func handle(_ change: ReminderStore.Change) {
         NotificationManager.shared.reschedule()
+        if prefs.calendarReminders { CalendarSync.shared.schedule() }
         guard !store.syncing else { return }
         let exporter = RemindersExporter.shared
         switch change {
@@ -167,8 +188,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private func prefChanged(_ key: String) {
         switch key {
         case "position": applyLevel()
-        case "sound", "morningSummary", "use24h": NotificationManager.shared.reschedule()
+        case "sound", "morningSummary", "use24h", "customSoundFile":
+            NotificationManager.shared.reschedule()
         case "remindersListID": RemindersExporter.shared.exportAll()
+        case "calendarSyncOn", "calendarWeeks", "calendarLessons", "calendarBreaks", "calendarReminders":
+            CalendarSync.shared.schedule()
         default: break
         }
     }
@@ -177,5 +201,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         store.tick()
         RemindersExporter.shared.schedulePull()
         NotificationManager.shared.reschedule()
+        CalendarSync.shared.schedule()
     }
 }

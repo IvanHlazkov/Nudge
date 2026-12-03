@@ -9,6 +9,7 @@ struct NudgeApp: App {
             MenuBarView()
                 .environmentObject(appDelegate.store)
                 .environmentObject(appDelegate.prefs)
+                .environmentObject(appDelegate.timetable)
                 .environmentObject(UpdateChecker.shared)
         } label: {
             MenuBarLabel(store: appDelegate.store, prefs: appDelegate.prefs)
