@@ -1,6 +1,6 @@
 name: Build Nudge
 
-# Builds the Mac app on every push to main (to catch errors).
+# Builds the Mac app on every push to main and every pull request (to catch errors).
 # Publishing a GitHub Release (or pushing a tag like v1.1) attaches Nudge-mac.zip to it.
 on:
   push:
@@ -16,7 +16,9 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-latest
+    # Intel Mac runner: much shorter queues than the Apple Silicon ones, and it still builds a universal app.
+    runs-on: macos-15-intel
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
