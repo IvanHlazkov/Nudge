@@ -54,6 +54,8 @@ struct Subject: Identifiable, Codable, Equatable {
     var defaultTeacher: String = ""
     /// Bell icon in Subjects: false mutes this subject's lesson alerts.
     var alertsOn = true
+    /// Online lesson link (Zoom, Teams, Meet…). Used when "I study online" is on.
+    var link: String = ""
 }
 
 /// What happens in one lesson slot on one cycle day. Empty strings fall back to the subject's defaults.
@@ -62,6 +64,8 @@ struct Lesson: Codable, Equatable {
     var room: String = ""
     var teacher: String = ""
     var note: String = ""
+    /// Overrides the subject's link for this one lesson.
+    var link: String = ""
 }
 
 /// One day of the cycle ("Monday", "Week B · Tuesday", "Day 4").
@@ -120,6 +124,8 @@ struct TimetableConfig: Codable, Equatable {
     var subjects: [Subject] = []
     var holidays: [Holiday] = []
     var alerts = TimetableAlerts()
+    /// "I study online": lessons can have a link, and the app shows a Join button.
+    var studyOnline = false
 
     func schedule(_ id: UUID?) -> BellSchedule? {
         bellSchedules.first { $0.id == id } ?? bellSchedules.first
@@ -154,7 +160,7 @@ struct TimetableConfig: Codable, Equatable {
 extension TimetableConfig {
     enum CodingKeys: String, CodingKey {
         case enabled, cycle, rotationLength, anchorDate, anchorIndex, schoolWeekdays
-        case bellSchedules, days, subjects, holidays, alerts
+        case bellSchedules, days, subjects, holidays, alerts, studyOnline
     }
 
     init(from decoder: Decoder) throws {
@@ -171,6 +177,7 @@ extension TimetableConfig {
         subjects = try c.decodeIfPresent([Subject].self, forKey: .subjects) ?? []
         holidays = try c.decodeIfPresent([Holiday].self, forKey: .holidays) ?? []
         alerts = try c.decodeIfPresent(TimetableAlerts.self, forKey: .alerts) ?? d.alerts
+        studyOnline = try c.decodeIfPresent(Bool.self, forKey: .studyOnline) ?? d.studyOnline
     }
 
     func encode(to encoder: Encoder) throws {
@@ -186,6 +193,7 @@ extension TimetableConfig {
         try c.encode(subjects, forKey: .subjects)
         try c.encode(holidays, forKey: .holidays)
         try c.encode(alerts, forKey: .alerts)
+        try c.encode(studyOnline, forKey: .studyOnline)
     }
 }
 
@@ -198,7 +206,7 @@ extension AlertSound: Codable {
 
 // Tolerant decoding: fields added in later versions get their defaults.
 extension Subject {
-    enum CodingKeys: String, CodingKey { case id, name, colorHex, defaultRoom, defaultTeacher, alertsOn }
+    enum CodingKeys: String, CodingKey { case id, name, colorHex, defaultRoom, defaultTeacher, alertsOn, link }
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -208,6 +216,20 @@ extension Subject {
         defaultRoom = try c.decodeIfPresent(String.self, forKey: .defaultRoom) ?? ""
         defaultTeacher = try c.decodeIfPresent(String.self, forKey: .defaultTeacher) ?? ""
         alertsOn = try c.decodeIfPresent(Bool.self, forKey: .alertsOn) ?? true
+        link = try c.decodeIfPresent(String.self, forKey: .link) ?? ""
+    }
+}
+
+extension Lesson {
+    enum CodingKeys: String, CodingKey { case subjectID, room, teacher, note, link }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        subjectID = try c.decodeIfPresent(UUID.self, forKey: .subjectID)
+        room = try c.decodeIfPresent(String.self, forKey: .room) ?? ""
+        teacher = try c.decodeIfPresent(String.self, forKey: .teacher) ?? ""
+        note = try c.decodeIfPresent(String.self, forKey: .note) ?? ""
+        link = try c.decodeIfPresent(String.self, forKey: .link) ?? ""
     }
 }
 

@@ -24,6 +24,16 @@ struct Occurrence: Identifiable, Equatable {
     var teacher: String { pick(lesson?.teacher, subject?.defaultTeacher) }
     var note: String { lesson?.note.trimmingCharacters(in: .whitespaces) ?? "" }
     var colorHex: String? { subject?.colorHex }
+    var link: String { pick(lesson?.link, subject?.link) }
+
+    /// The lesson link as a URL ("zoom.us/j/1" gets https:// added).
+    var joinURL: URL? {
+        let s = link
+        guard !s.isEmpty, !s.contains(" ") else { return nil }
+        let full = s.contains("://") ? s : "https://" + s
+        guard let url = URL(string: full), url.host != nil else { return nil }
+        return url
+    }
 
     private func pick(_ a: String?, _ b: String?) -> String {
         let a = a?.trimmingCharacters(in: .whitespaces) ?? ""

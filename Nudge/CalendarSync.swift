@@ -139,6 +139,7 @@ final class CalendarSync: ObservableObject {
                     var notes: [String] = []
                     if !o.teacher.isEmpty { notes.append(o.teacher) }
                     if !o.note.isEmpty { notes.append("Bring: \(o.note)") }
+                    if config.studyOnline, let url = o.joinURL { notes.append("Join: \(url.absoluteString)") }
                     let key = "nudge://lesson/\(dayFormat.string(from: day))/\(o.slot.id.uuidString)"
                     out[key] = Wanted(title: o.title, start: o.start, end: o.end,
                                       location: o.room.isEmpty ? nil : "Room \(o.room)",

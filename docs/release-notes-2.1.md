@@ -7,6 +7,7 @@ Nudge now knows your school timetable and reminds you before every lesson.
 - **Set it up your way.** Open **Settings › Timetable** to choose your school days, how your timetable repeats (every week, Week A/B or a day rotation), your bell times (periods, breaks, lunch, registration), subjects with room, teacher and colour, lessons for each day, and holidays. Export it to a file to back it up or share it with a friend.
 - **Lesson alerts.** A reminder before each lesson with the room, teacher and what to bring. You choose how many minutes before, and you can add alerts when a lesson starts, before a break ends, every morning and the evening before.
 - **Mute a subject.** Click the bell next to a subject to stop its alerts.
+- **Online lessons.** Tick **I study online** in Setup and add a lesson link to each subject (or to one lesson). When the lesson is about to start, open Nudge and click **Join**.
 - **Motivational quotes.** A new quote every school morning, 10 minutes before your first lesson. A "week done" quote after your last lesson on Fridays, and a special one before the holidays.
 - **Calendar sync.** Your lessons and planned reminders appear in a "Nudge" calendar in the Calendar app (and on your iPhone if your calendar is in iCloud). Breaks can be added too.
 - **New sounds.** Meet **Sunrise**, the new default alert sound, plus Nudge Chime, School Bell, Soft Pop, or choose any sound file of your own.

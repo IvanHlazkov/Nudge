@@ -33,6 +33,7 @@ Set up your school timetable once and Nudge reminds you before every lesson, put
 - **Holidays:** no alerts on days off.
 - **Lesson alerts:** a reminder before each lesson (you choose how many minutes) with the room, teacher and what to bring. Optional alerts when a lesson starts, before a break ends, every morning and the evening before.
 - **Mute a subject:** click the bell next to any subject to stop its lesson alerts.
+- **Online lessons:** turn on **I study online** in Setup, add a Zoom, Teams or Meet link to each subject (or to a single lesson), and a **Join** button appears 10 minutes before the lesson and stays until it ends.
 - **Motivational quotes:** a fresh quote 10 minutes before your first lesson every school morning, a "week done" quote after your last lesson on Fridays, and a special one before the holidays. Over 300 quotes, and you can turn each kind off.
 - **Calendar sync:** your lessons (and, if you want, breaks and planned reminders) appear in a "Nudge" calendar in the Calendar app, and on your iPhone if your calendar is in iCloud.
 - **Back up or share:** export your timetable to a file and import it on another Mac, or give it to a classmate.
@@ -76,7 +77,7 @@ Updating? Drag the new **Nudge.app** into Applications and replace the old one. 
 1. Open Nudge (**⌥Space**), click **Settings**, then **Timetable**.
 2. **Setup:** turn the timetable on, tick your school days and choose how it repeats. For Week A/B, say which week this is. For a rotation, say which day today is.
 3. **Bell times:** add your periods, breaks and lunch with their start and end times. Different days can use different bell times (for example a short Wednesday).
-4. **Subjects:** add your subjects with a colour, room and teacher.
+4. **Subjects:** add your subjects with a colour, room and teacher. If you study online, add each subject's lesson link here too.
 5. **Lessons:** pick a day and choose the subject for each period. Leave a period empty for a free period.
 6. **Holidays:** add your holidays so you get no alerts on those days.
 7. **Alerts:** choose how many minutes before each lesson you want a reminder, what the alert shows, the quotes and the sound. Press **Send test alert** to check it works.

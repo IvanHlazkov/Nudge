@@ -152,6 +152,7 @@ private struct NowNextCard: View {
                 .tint(color)
                 .controlSize(.small)
             details(o)
+            joinButton(o)
         }
         .padding(.top, 6)
     }
@@ -172,6 +173,8 @@ private struct NowNextCard: View {
                 .font(.system(size: 12, weight: .medium))
                 .foregroundStyle(Theme.secondary)
             details(o)
+            // The Join button appears 10 minutes before an online lesson starts.
+            if o.start.timeIntervalSince(now) <= 10 * 60 { joinButton(o) }
         }
         .padding(.top, 6)
     }
@@ -185,6 +188,22 @@ private struct NowNextCard: View {
                 .font(.system(size: size, weight: .bold))
                 .foregroundStyle(.white)
                 .lineLimit(1)
+        }
+    }
+
+    @ViewBuilder
+    private func joinButton(_ o: Occurrence) -> some View {
+        if tt.config.studyOnline, o.isLesson, let url = o.joinURL {
+            Button {
+                NSWorkspace.shared.open(url)
+            } label: {
+                Label("Join \(o.title)", systemImage: "video.fill")
+                    .font(.system(size: 13, weight: .semibold))
+                    .lineLimit(1)
+            }
+            .buttonStyle(HoverButtonStyle(active: true))
+            .help(url.absoluteString)
+            .padding(.top, 2)
         }
     }
 

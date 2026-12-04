@@ -193,6 +193,10 @@ private struct SetupSection: View {
                   subtitle: "Alerts before lessons, and your next lesson in the menu bar",
                   isOn: $tt.config.enabled)
 
+        ToggleRow(title: "I study online",
+                  subtitle: "Add a link to each subject and get a Join button when the lesson starts",
+                  isOn: $tt.config.studyOnline)
+
         LabeledPicker(title: "How your timetable repeats") {
             Picker("Cycle", selection: $tt.config.cycle) {
                 Text("Same every week").tag(CycleType.weekly)
@@ -548,6 +552,12 @@ private struct LessonRow: View {
                 }
                 .textFieldStyle(.roundedBorder)
                 .font(.system(size: 12))
+                if tt.config.studyOnline {
+                    TextField(subject?.link.isEmpty == false ? subject!.link : "Lesson link for this lesson only",
+                              text: $lesson.link)
+                        .textFieldStyle(.roundedBorder)
+                        .font(.system(size: 12))
+                }
             }
         }
     }
@@ -559,7 +569,9 @@ private struct SubjectsSection: View {
     @EnvironmentObject var tt: TimetableStore
 
     var body: some View {
-        Hint("Room and teacher here are the defaults. You can change them for a single lesson in Lessons.")
+        Hint(tt.config.studyOnline
+             ? "Room, teacher and link here are the defaults. You can change them for a single lesson in Lessons."
+             : "Room and teacher here are the defaults. You can change them for a single lesson in Lessons.")
         ForEach(tt.config.subjects.map(\.id), id: \.self) { id in
             let b = subjectBinding(id)
             RowBox {
@@ -583,6 +595,16 @@ private struct SubjectsSection: View {
                     }
                 }
                 .textFieldStyle(.roundedBorder)
+                if tt.config.studyOnline {
+                    HStack(spacing: 8) {
+                        Image(systemName: "link")
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundStyle(Theme.secondary)
+                            .frame(width: 18)
+                        TextField("Lesson link (Zoom, Teams, Meet…)", text: b.link)
+                            .textFieldStyle(.roundedBorder)
+                    }
+                }
             }
         }
         Button {
